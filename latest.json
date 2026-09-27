@@ -1,8 +1,8 @@
 {
-    "version": "1.2.2",
-    "release_date": "2026-03-11",
-    "download_url": "https://github.com/ceybyte/cbpos-releases/releases/download/v1.2.2/CBPOSSetup-1.2.2.exe",
+    "version": "1.3.0",
+    "release_date": "2026-09-27",
+    "download_url": "https://github.com/ceybyte/cbpos-releases/releases/download/v1.3.0/CBPOSSetup-1.3.0.exe",
     "changelog": "",
     "min_version": "1.0.0",
-    "sha256": "75bb20c0247b27f702eab8735a8005215f0f00baf4f0e719fd086dba6955c28f"
+    "sha256": "aff95eb43bb70fed217dc744be53a2a54bdd7be25c75810291fe1830800202ea"
 }
