@@ -49,8 +49,6 @@ Whether you run a *sathosa*, a pharmacy in Kandy, a hardware store in Galle, or 
   <img src="assets/screenshots/receipt-print.png" alt="Receipt Printing" width="45%"/>
 </p>
 
-> *Screenshots coming soon. Install and see for yourself!*
-
 ---
 
 ## Features
@@ -58,17 +56,24 @@ Whether you run a *sathosa*, a pharmacy in Kandy, a hardware store in Galle, or 
 ### Fast Checkout
 - **Instant barcode scanning** — scan and sell in under a second
 - **Keyboard shortcuts** for everything — your cashier never needs to touch the mouse
-- **Hold & recall bills** — switch between customers without losing their cart
+- **Hold, recall & autosave bills** — switch between customers without losing their cart, with automatic power-cut bill recovery
 - **Multi-payment** — cash, card, credit, or split payments
-- **Touch screen mode** — visual product grid for shops without barcode scanners
 
 ### Inventory Management
 - Track stock levels in real time
+- **Batch & expiry tracking (FEFO)** — track batch numbers, expiry alerts, and sell earliest-expiring stock first
 - **Weighted items** — sell by kg with 3-decimal precision (rice, vegetables, spices)
 - **Composite items** — bundle products together (gift packs, combo deals)
-- Purchase orders with automatic stock updates
-- Low stock alerts on your dashboard
+- **Purchase orders & GRNs** — purchase-unit conversion (case/pack → unit) with automatic AVCO cost and stock updates
+- **Price lists & daily price board** — tiered pricing, bulk updates, and instant barcode label printing
+- Low stock & expiring batch alerts on your dashboard
 - Full stock adjustment history with reasons
+
+### Warranty & Repairs
+- Warranty policies and automatic per-unit serial registration on sale
+- Lookup by serial, phone, or receipt number
+- Warranty claims board, repair/replacement resolution, and supplier RMA waybills
+- Extended warranty plans and warranty reports
 
 ### Customer & Credit Book
 - Customer database with purchase history
@@ -82,14 +87,14 @@ Whether you run a *sathosa*, a pharmacy in Kandy, a hardware store in Galle, or 
 
 ### Trilingual — English, සිංහල, தமிழ்
 - Full Sinhala and Tamil interface translation
-- Switch language instantly, no restart needed
+- Switch language cleanly — prompts to restart the application to apply the chosen locale across all screens
 - Your staff can work in the language they're comfortable with
 
 ### Reports & Dashboard
-- Daily sales summary, inventory reports, cash flow
-- Top-selling products, category breakdown
-- Export to **Excel, CSV, or PDF**
-- Real-time dashboard with today's KPIs
+- **Reports Catalog Hub with 23 reports** — sales, inventory, financial, tax, audit, credit aging, and warranty reports
+- Top-selling products, sales by product, category breakdown, and discounts/overrides
+- Unified Corporate Navy exports to **Excel, CSV, or PDF**, plus redesigned email report sending
+- Real-time dashboard with date filters and today's KPIs
 
 ### Security & Staff Management
 - **Role-based access** — Admin, Manager, Cashier with different permissions
@@ -98,15 +103,16 @@ Whether you run a *sathosa*, a pharmacy in Kandy, a hardware store in Galle, or 
 - Complete audit trail — every void, refund, and price change is logged
 
 ### Sri Lankan Tax Compliance
-- Built-in **VAT (18%)** and **SSCL (2.5%)** backward calculation from MRP
-- Tax invoice generation (2026 mandate compliant)
+- Built-in **VAT (18%)** and **SSCL (2.5%)** backward calculation from MRP (disabled by default until "VAT registered" is enabled in Settings > Tax)
+- Tax invoice generation (statutory 2026 mandate compliant: YYMMM_QQQQ_XXXXX serial, mandatory particulars, ORIGINAL / COPY ONLY markings)
 - Tax-exempt categories (pharmaceuticals, essentials)
 - Tax filing summary reports for your accountant
 
-### Works Offline — Always
-- **No internet required.** Everything runs on your computer.
+### Works Offline-First
+- **No continuous internet required.** Everything runs locally on your computer.
 - Local SQLite database — your data stays on your machine
-- No cloud subscriptions, no servers, no downtime
+- No cloud subscriptions, no mandatory servers, no downtime
+- Optional startup update check (checks for new releases; can be disabled in Settings > System)
 
 ---
 
@@ -133,17 +139,25 @@ Whether you run a *sathosa*, a pharmacy in Kandy, a hardware store in Galle, or 
 
 No special software needed. No Python, no databases, no command line — just download, install, and start selling.
 
+### Corresponding Source Code (GNU GPLv3)
+
+CB POS is free and open-source software licensed under the GNU General Public License version 3 (GPLv3). In accordance with the GNU GPLv3:
+- The complete corresponding source code for each release is published under the matching version tag at [https://github.com/HMAHD/CB-POS/tags](https://github.com/HMAHD/CB-POS/tags) (e.g. `https://github.com/HMAHD/CB-POS/tree/v<version>`). The primary source repository is [`https://github.com/HMAHD/CB-POS`](https://github.com/HMAHD/CB-POS).
+- The `ceybyte/cbpos-releases` repository distributes Windows installer binaries and release manifests only. The corresponding source code is maintained and published in the primary `HMAHD/CB-POS` repository.
+- Every release build includes all scripts and configuration needed to generate the binary.
+
+
 ---
 
 ## Getting Started
 
 ### First Launch
 
-1. **Login** with the default admin account:
-   - Username: `admin`
-   - PIN: `1234`
+1. **Complete the Setup Wizard** on first launch to configure your shop details, receipt printer, and choose your admin PIN.
 
-2. **Change your PIN** immediately — go to Settings and update the default passwords
+2. **Login** with your admin account:
+   - Username: `admin`
+   - PIN: Use the admin PIN you chose in the Setup Wizard. The demo data also has Manager (5678) and Cashier (0000) users for trying things out. Change or deactivate them before real use.
 
 3. **Set up your shop** — go to Settings > Shop Info and enter your:
    - Shop name
@@ -157,9 +171,9 @@ No special software needed. No Python, no databases, no command line — just do
 
 5. **Connect your hardware** (optional):
    - Plug in your USB barcode scanner — it works automatically
-   - Set up your thermal printer in Settings > Receipt Settings
+   - Set up your thermal printer in Settings > Receipts (or Settings > Hardware)
 
-6. **Create staff accounts** — go to Management > Admin Tools:
+6. **Create staff accounts** — go to Settings > Admin Tools:
    - Create Cashier accounts for your staff
    - Each person gets their own login and permissions
 
@@ -173,11 +187,12 @@ Start scanning items, processing sales, and printing receipts. CB POS is designe
 
 | Component | Description |
 |---|---|
-| **CB POS Application** | The full POS software with all features |
+| **CB POS Application** | The full 64-bit Windows POS software with all features and shop presets |
+| **User Guide (PDF)** | Complete A–Z manual (`UserGuide.pdf`), bundled with the installer and downloadable from each GitHub Release |
 | **Sample Data** | Demo products, customers, and sales to explore before adding your own |
-| **Sinhala & Tamil Fonts** | Noto Sans fonts for proper trilingual display and printing |
+| **Sinhala & Tamil Fonts** | Slimmed Noto Sans fonts for crisp trilingual display and vector PDF invoices |
 | **Dark & Light Themes** | Choose the look that suits your shop |
-| **Receipt Templates** | Pre-configured thermal receipt layouts |
+| **Receipt Templates** | Pre-configured thermal receipt and Corporate Navy A4 templates |
 
 ---
 
@@ -187,7 +202,7 @@ Start scanning items, processing sales, and printing receipts. CB POS is designe
 Yes. Free to download, free to use, no trial period, no feature limits, no monthly fees. We build this to support Sri Lankan small businesses.
 
 **Do I need internet to use CB POS?**
-No. CB POS works 100% offline. Your data is stored locally on your computer. Internet is only needed to download the installer.
+No. CB POS is offline-first. Your data is stored locally on your computer. Internet is only needed to download the installer and for an optional automatic check for software updates on startup (which can be turned off in Settings > System).
 
 **Can I use it for my grocery/pharmacy/hardware/clothing shop?**
 Yes. CB POS works for any retail shop. It supports barcoded items, weighted items (kg), and manual entry.
@@ -202,13 +217,18 @@ Yes. The full interface is available in Sinhala, Tamil, and English. You can eve
 Your data stays on your computer — it is never sent anywhere online. We recommend regular backups using the built-in backup feature.
 
 **Can multiple cashiers use it at the same time?**
-The current version supports one terminal. Multi-terminal support is on the roadmap.
+Yes. CB POS supports multi-terminal setups in two ways:
+- **LAN Sync**: One machine acts as the Main PC / sync server, and secondary tills sync sales and stock changes over your local network.
+- **Network Database Mode**: Terminals connect directly to a shared PostgreSQL database server, each with a unique Terminal ID (TERM-01, TERM-02, etc.).
+
+*Note on updates:* In multi-terminal mode, update all machines together so database schemas and sync protocols remain aligned.
 
 **I found a bug / I have a feature request.**
 Open an [Issue](https://github.com/ceybyte/cbpos-releases/issues) on this repository, or contact us at [ceybyte.com](https://ceybyte.com). We read every message.
 
 **Is this open source?**
-No. CB POS is free to use but the source code is proprietary. You may not copy, modify, or redistribute the software.
+Yes. CB POS is free and open source software licensed under the GNU General Public License v3.0 (GPLv3). Complete corresponding source code for each release is available at:
+`https://github.com/HMAHD/CB-POS/tree/v{version}`
 
 ---
 
@@ -216,8 +236,46 @@ No. CB POS is free to use but the source code is proprietary. You may not copy, 
 
 See the [Releases page](https://github.com/ceybyte/cbpos-releases/releases) for the full changelog.
 
-**Current Version: 1.2.2** (March 2026)
-- Sale history browser with search and filters
-- Improved refund workflow
-- First-run database setup (empty or demo)
-- 80+ Sri Lankan retail products in sample data
+**Current Version: 1.5.0**
+- **Warranty & Repairs** — policies, per-unit serial capture, claims board, supplier RMA waybills, extended plans, and 5 warranty reports
+- **Batch & Expiry Tracking (FEFO)** — batch management, expiry alerts, and per-batch stock takes
+- **Power-Cut Bill Autosave** — automatic cart recovery after unexpected shutdowns
+- **Price Board & Purchase-Unit Conversion** — fast daily price updates, bulk adjustments, and pack-to-unit GRN receiving with AVCO
+- **Feature Flags & Shop Presets** — tailor CB POS to your shop type
+- **Reports Catalog Hub (23 Reports)** — unified Corporate Navy PDF/Excel/Print templates, Sales by Product, Discounts/Overrides, and redesigned Email Report dialog
+- **HarfBuzz Vector Sinhala/Tamil PDFs** — crisp vector invoices, tax invoices, warranty certificates, and RMA waybills
+- **64-bit Windows Installer & User Guide** — native x64 installer with automatic upgrade support and bundled A–Z `UserGuide.pdf`
+- **Multi-Terminal LAN Sync & Statutory 2026 VAT Tax Invoice compliance**
+- **Trilingual Interface (English, Sinhala, Tamil)** — 4,129 keys, 98% translated in Sinhala and Tamil
+- **GPLv3 Open-Source Licensing** — About / Help dialogs and complete third-party notices
+
+---
+
+## Security
+
+- Change default PINs immediately after installation
+- Enable session timeout for unattended terminals
+- Keep CB POS updated to the latest version
+
+To report a security vulnerability, **do not** open a public issue. Contact us privately through [ceybyte.com](https://ceybyte.com). See our [Security Policy](SECURITY.md) for details.
+
+---
+
+## Support
+
+| Channel | Details |
+|---|---|
+| **Website** | [ceybyte.com](https://ceybyte.com) |
+| **GitHub Issues** | [Report a bug or request a feature](https://github.com/ceybyte/cbpos-releases/issues) |
+| **Email** | Available on [ceybyte.com](https://ceybyte.com) |
+
+---
+
+<p align="center">
+  <br/>
+  <img src="assets/CBPOS_Logo.png" alt="CB POS Logo" width="80"/>
+  <br/><br/>
+  <strong>CB POS</strong> — Made in Sri Lanka, for Sri Lanka.<br/>
+  <sub>Built with care by <a href="https://ceybyte.com">Ceylon Byte</a></sub><br/><br/>
+  <sub>Copyright &copy; 2026 Ceylon Byte. All rights reserved.</sub>
+</p>
